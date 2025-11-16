@@ -1,0 +1,7 @@
+flask
+transformers
+torch            # or cpu-only: torch==2.x+cpu (pick proper wheel)
+sentencepiece    # if using some models
+python-docx      # optional, for .docx uploads
+rouge-score
+numpy

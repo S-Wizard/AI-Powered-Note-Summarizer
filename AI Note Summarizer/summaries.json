@@ -1,0 +1,77 @@
+[
+  {
+    "id": "e3580bbb-64f6-4446-9bee-87bade390b7d",
+    "timestamp": "2025-11-16T05:29:53.036008Z",
+    "original_snippet": "Meeting notes: 1) Project proposal due Friday; 2) Testing assignment distributed; 3) Demo scheduled next week.",
+    "summary": " Meeting notes: Project proposal due Friday; 2) Testing assignment distributed; 3) Demo scheduled next week . Demo scheduled for next week. Project proposal is due Friday .",
+    "length": "medium"
+  },
+  {
+    "id": "2c2a4ece-1efa-4c5c-8104-313acffdcc6b",
+    "timestamp": "2025-11-16T05:23:57.073000Z",
+    "original_snippet": "Key points from meeting: 1) finish project proposal by Friday; 2) assign testing tasks; 3) prepare demo.",
+    "summary": " Key points from meeting: Finish project proposal by Friday; assign testing tasks; 3) prepare demo.",
+    "length": "short"
+  },
+  {
+    "id": "a7e21922-cdb7-449a-adf1-7f1e1e6cad3e",
+    "timestamp": "2025-11-16T05:23:44.129132Z",
+    "original_snippet": "The mitochondrion is an organelle found in most eukaryotic cells, responsible for producing ATP...",
+    "summary": " The mitochondrion is an organelle found in most eukaryotic cells, responsible for producing ATP . The organelle is found to be responsible for the production of ATP .",
+    "length": "medium"
+  },
+  {
+    "id": "2d0f37bb-178d-4c0c-bb8d-4de499dec220",
+    "original_snippet": "Tailwind CSS is a utility-first CSS framework for frontend web development. It enables developers to rapidly build modern websites by applying styles directly within their HTML using a set of predefined utility classes.\nKey characteristics of Tailwind CSS:\nUtility-first: Instead of writing custom CSS rules for each element, Tailwind provides small, single-purpose utility classes that directly correspond to CSS properties and values. For example, text-center centers text, p-4 adds padding, and bg-red-500 sets a red background.\nRapid development: This approach allows for quick styling and iteration, as developers can build and tweak designs in real-time without constantly switching between HTML and separate CSS files.\nCustomization and consistency: While providing a robust set of utilities, ",
+    "summary": " Tailwind CSS is a utility-first CSS framework for frontend web development . It enables developers to rapidly build modern websites by applying styles directly within their HTML using a set of predefined utility classes . Tailwind integrates seamlessly with popular frontend frameworks like React, Vue, and Angular",
+    "length": "short"
+  },
+  {
+    "id": "2e9513fc-79b6-4bed-8f6b-abbfa721212f",
+    "original_snippet": "Tailwind CSS is a utility-first CSS framework for frontend web development. It enables developers to rapidly build modern websites by applying styles directly within their HTML using a set of predefined utility classes.\nKey characteristics of Tailwind CSS:\nUtility-first: Instead of writing custom CSS rules for each element, Tailwind provides small, single-purpose utility classes that directly correspond to CSS properties and values. For example, text-center centers text, p-4 adds padding, and bg-red-500 sets a red background.\nRapid development: This approach allows for quick styling and iteration, as developers can build and tweak designs in real-time without constantly switching between HTML and separate CSS files.\nCustomization and consistency: While providing a robust set of utilities, ",
+    "summary": " Tailwind CSS is a utility-first CSS framework for frontend web development . It enables developers to rapidly build websites by applying styles directly within their HTML using a set of predefined utility classes . Tailwind integrates seamlessly with popular frontend frameworks like React, Vue, and Angular .",
+    "length": "medium"
+  },
+  {
+    "id": "72d5b598-0717-477e-933c-da2d8d267df3",
+    "original_snippet": "Blockchain - Plan:\n\n### **Project Structure (Folders and Files)**\n\n**1. Project Structure**\n```\nblockchain-secure-transactions/\n\u2502\n\u251c\u2500\u2500 backend/\n\u2502   \u251c\u2500\u2500 app.py               \n\u2502   \u251c\u2500\u2500 blockchain.py               \n\u2502   \u2514\u2500\u2500 utils.py          \n\u2502\n\u251c\u2500\u2500 frontend/\n\u2502     \u251c\u2500\u2500 dashboard.html \n\u2502     \u251c\u2500\u2500deposit.html\n\u2502     \u251c\u2500\u2500 index.html\n\u2502     \u251c\u2500\u2500login.html\n\u2502     \u251c\u2500\u2500logout.html\n\u2502     \u251c\u2500\u2500send-amount.html\n\u2502     \u251c\u2500\u2500signup.html\n\u2502     \u2514\u2500\u2500transactions.html\n\u2502\n\u251c\u2500\u2500blockchain.json\n\u2514\u2500\u2500users.json\n```\n\n---\n\n### **Features to Include**\n\n**1. Blockchain Core**\n   - Transaction creation (sender, receiver, amount).\n   - Mining process with Proof of Work.\n   - Blockchain validation (check for tampering).\n\n**2. Enhanced User Features**\n   - User accounts with login and registration.\n\n**3. Web Interface**\n   - Brilliant UI wit",
+    "summary": " \"Blockchain-secure-transactions\" is a secure blockchain project . The project is based on Bitcoin's mining process with Proof of Work . It uses a real-time transaction history and interactive block visualizations . Stellar asks for individual file(code) for understanding it, give me review of it .",
+    "length": "long"
+  },
+  {
+    "id": "60ae5767-e0b2-4ca6-91d5-942a95a500cf",
+    "original_snippet": "Blockchain - Plan:\n\n### **Project Structure (Folders and Files)**\n\n**1. Project Structure**\n```\nblockchain-secure-transactions/\n\u2502\n\u251c\u2500\u2500 backend/\n\u2502   \u251c\u2500\u2500 app.py               \n\u2502   \u251c\u2500\u2500 blockchain.py               \n\u2502   \u2514\u2500\u2500 utils.py          \n\u2502\n\u251c\u2500\u2500 frontend/\n\u2502     \u251c\u2500\u2500 dashboard.html \n\u2502     \u251c\u2500\u2500deposit.html\n\u2502     \u251c\u2500\u2500 index.html\n\u2502     \u251c\u2500\u2500login.html\n\u2502     \u251c\u2500\u2500logout.html\n\u2502     \u251c\u2500\u2500send-amount.html\n\u2502     \u251c\u2500\u2500signup.html\n\u2502     \u2514\u2500\u2500transactions.html\n\u2502\n\u251c\u2500\u2500blockchain.json\n\u2514\u2500\u2500users.json\n```\n\n---\n\n### **Features to Include**\n\n**1. Blockchain Core**\n   - Transaction creation (sender, receiver, amount).\n   - Mining process with Proof of Work.\n   - Blockchain validation (check for tampering).\n\n**2. Enhanced User Features**\n   - User accounts with login and registration.\n\n**3. Web Interface**\n   - Brilliant UI wit",
+    "summary": " \"Blockchain-secure-transactions\" is a secure blockchain project . The project is based on Bitcoin's mining process with Proof of Work . It uses a real-time transaction history and interactive block visualizations . Stellar asks for individual file(code) for understanding it .",
+    "length": "medium"
+  },
+  {
+    "id": "9788bb0a-5c7b-4dab-b19c-4c1d5c47050c",
+    "original_snippet": "Blockchain - Plan:\n\n### **Project Structure (Folders and Files)**\n\n**1. Project Structure**\n```\nblockchain-secure-transactions/\n\u2502\n\u251c\u2500\u2500 backend/\n\u2502   \u251c\u2500\u2500 app.py               \n\u2502   \u251c\u2500\u2500 blockchain.py               \n\u2502   \u2514\u2500\u2500 utils.py          \n\u2502\n\u251c\u2500\u2500 frontend/\n\u2502     \u251c\u2500\u2500 dashboard.html \n\u2502     \u251c\u2500\u2500deposit.html\n\u2502     \u251c\u2500\u2500 index.html\n\u2502     \u251c\u2500\u2500login.html\n\u2502     \u251c\u2500\u2500logout.html\n\u2502     \u251c\u2500\u2500send-amount.html\n\u2502     \u251c\u2500\u2500signup.html\n\u2502     \u2514\u2500\u2500transactions.html\n\u2502\n\u251c\u2500\u2500blockchain.json\n\u2514\u2500\u2500users.json\n```\n\n---\n\n### **Features to Include**\n\n**1. Blockchain Core**\n   - Transaction creation (sender, receiver, amount).\n   - Mining process with Proof of Work.\n   - Blockchain validation (check for tampering).\n\n**2. Enhanced User Features**\n   - User accounts with login and registration.\n\n**3. Web Interface**\n   - Brilliant UI wit",
+    "summary": " \"Blockchain-secure-transactions\" is a secure blockchain project . The project is based on Bitcoin's mining process with Proof of Work . It uses a real-time transaction history and interactive block visualizations . Stellar asks for individual file(code) for understanding it .",
+    "length": "medium"
+  },
+  {
+    "id": "43207729-7d19-43df-a11b-cd6785d3f058",
+    "original_snippet": "I\u2019m genuinely curious about how things work beneath the surface, I like learning from others and helping my friends when they have problems. Joining this club will help me learn more, share ideas, and work on projects that improve my thinking and problem-solving skills.4 I\u2019m genuinely curious about how things work beneath the surface, I like learning from others and helping my friends when they have problems. Joining this club will help me learn more, share ideas, and work on projects that improve my thinking and problem-solving skills.4",
+    "summary": " I\u2019m genuinely curious about how things work beneath the surface, I like learning from others and helping my friends when they have problems . Joining this club will help me learn more, share ideas, and work on projects that improve my thinking and problem-solving skills .",
+    "length": "medium"
+  },
+  {
+    "id": "aaf40740-fb45-49c9-ab1a-f09a0be3c9f3",
+    "original_snippet": "from flask import Flask, render_template, request, jsonify, send_file\nfrom transformers import pipeline\nimport json, os, uuid\nfrom io import BytesIO\n\napp = Flask(__name__, template_folder='templates', static_folder='static')\n\n# Load summarization pipeline (smaller model for faster inference)\nSUMMARIZER = pipeline(\"summarization\", model=\"sshleifer/distilbart-cnn-12-6\")\n\nHISTORY_FILE = \"summaries.json\"\nif not os.path.exists(HISTORY_FILE):\n    with open(HISTORY_FILE, \"w\") as f:\n        json.dump([], f)\n\ndef save_summary_record(original, summary, length_label):\n    rec = {\n        \"id\": str(uuid.uuid4()),\n        \"original_snippet\": original[:800],  # store limited preview\n        \"summary\": summary,\n        \"length\": length_label\n    }\n    with open(HISTORY_FILE, \"r+\") as f:\n        data = js",
+    "summary": " from flask import Flask, render_template, request, jsonify, send_file, transformers import BytesIO and transformers . # Load summarization pipeline (smaller model for faster inference) # load summary pipeline with open(HISTORY_FILE, \"w\") as",
+    "length": "short"
+  },
+  {
+    "id": "16b01596-0b29-4256-9184-681e79c81c2d",
+    "original_snippet": "How CNNs work\nConvolutional Layers: These layers apply filters (kernels) to the input data to extract features like edges, shapes, and textures. By sharing weights across these layers, the network can recognize features regardless of their position in the image. \nPooling Layers: After the convolutional layers, pooling layers reduce the spatial dimensions of the data, which helps to make the model more computationally efficient and robust to variations in the input. \nFully Connected Layers: These layers take the high-level features extracted by the convolutional and pooling layers and use them to make a final prediction or classification. \nAutomatic Feature Learning: Unlike traditional image processing algorithms that require hand-engineered filters, CNNs learn the most useful features dire",
+    "summary": " CNNs learn the most useful features directly from the data during the training process . CNNs are used in self-driving cars for tasks like lane detection, traffic sign recognition, and obstacle detection .",
+    "length": "short"
+  },
+  {
+    "id": "d0a9719b-abbe-431c-a2b2-a820d4f63d4b",
+    "original_snippet": "How CNNs work\nConvolutional Layers: These layers apply filters (kernels) to the input data to extract features like edges, shapes, and textures. By sharing weights across these layers, the network can recognize features regardless of their position in the image. \nPooling Layers: After the convolutional layers, pooling layers reduce the spatial dimensions of the data, which helps to make the model more computationally efficient and robust to variations in the input. \nFully Connected Layers: These layers take the high-level features extracted by the convolutional and pooling layers and use them to make a final prediction or classification. \nAutomatic Feature Learning: Unlike traditional image processing algorithms that require hand-engineered filters, CNNs learn the most useful features dire",
+    "summary": " CNNs learn the most useful features directly from the data during the training process . CNNs are used in self-driving cars for tasks like lane detection, traffic sign recognition, and obstacle detection .",
+    "length": "short"
+  }
+]

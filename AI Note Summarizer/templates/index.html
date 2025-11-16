@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Note Summarizer — Stylish UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.60)); backdrop-filter: blur(8px); }
+    @keyframes floatUp { from { transform: translateY(8px); opacity: .85 } to { transform: translateY(0); opacity: 1 } }
+    .pulse-dot { animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0% { transform: scale(.9); opacity: .6 } 70% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(.9); opacity: .6 } }
+    .dark-mode { background: #0f172a; color: #e6eef8; }
+
+    .dark-mode { background: #0f172a; color: #e6eef8; }
+  .dark-mode .glass {
+    background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(2,6,23,0.6));
+    border-color: rgba(255,255,255,0.06);
+  }
+  .dark-mode textarea,
+  .dark-mode .rounded-xl,
+  .dark-mode .rounded-lg {
+    background: rgba(255,255,255,0.03);
+    color: #e6eef8;
+    border-color: rgba(255,255,255,0.06);
+  }
+  .dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+  .dark-mode .text-slate-500 { color: #9aa9bf !important; }
+  .dark-mode .border { border-color: rgba(255,255,255,0.06) !important; }
+  .dark-mode .bg-white { background: rgba(255,255,255,0.03) !important; }
+
+  /* >>> add these to your <style> (below existing .dark-mode rules) <<< */
+
+/* General typography/bg overrides */
+.dark-mode .text-slate-800 { color: #e6eef8 !important; }
+.dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+.dark-mode .text-slate-500 { color: #9aa9bf !important; }
+
+/* Card / glass / backgrounds */
+.dark-mode .glass {
+  background: linear-gradient(180deg, rgba(6,10,20,0.85), rgba(10,14,25,0.6)) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+  box-shadow: none !important;
+}
+
+/* Inputs / textareas / panels */
+.dark-mode textarea,
+.dark-mode input,
+.dark-mode .rounded-xl,
+.dark-mode .rounded-lg,
+.dark-mode .border {
+  background: rgba(255,255,255,0.03) !important;
+  color: #e6eef8 !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+/* Buttons & small surfaces */
+.dark-mode .bg-white { background: rgba(255,255,255,0.03) !important; color: #e6eef8 !important; }
+.dark-mode .bg-indigo-600 { background-color: #334155 !important; color: #e6eef8 !important; }
+.dark-mode .bg-indigo-50 { background-color: rgba(99,102,241,0.06) !important; }
+
+/* small text / muted */
+.dark-mode .text-xs, .dark-mode .text-sm { color: #9aa9bf !important; }
+
+/* history / small borders */
+.dark-mode .border-b { border-color: rgba(255,255,255,0.04) !important; }
+
+/* ensure the body itself gets dark background */
+.dark-mode { background: linear-gradient(180deg,#071029,#081323) !important; }
+
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-slate-50 p-6" id="pageBody">
+  <div class="max-w-6xl mx-auto">
+    <header class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-4">
+        <button id="homeBtn" class="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center shadow-lg">SN</button>
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800">AI Note Summarizer</h1>
+          <p class="text-sm text-slate-500">Beautiful summaries — fast. Use Ctrl+Enter to summarize.</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-3">
+        <button id="examplesBtn" class="px-3 py-2 rounded-lg text-sm bg-slate-100 hover:bg-slate-200">Examples</button>
+        <button id="toggleTheme" class="px-3 py-2 rounded-lg text-sm bg-white border">Toggle</button>
+      </nav>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section class="lg:col-span-2 glass rounded-2xl p-6 shadow-md">
+        <label class="text-sm font-medium text-slate-600">Paste your notes</label>
+        <div class="mt-3">
+          <textarea id="text" placeholder="Paste or type long notes here..." class="w-full min-h-[260px] p-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-200 resize-y"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-4">
+          <div class="flex items-center gap-3">
+            <select id="length" class="rounded-lg border border-slate-200 px-3 py-2 text-sm">
+              <option value="short">Short</option>
+              <option value="medium" selected>Medium</option>
+              <option value="long">Long</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 text-sm text-slate-600">
+              <input id="preserve" type="checkbox" class="h-4 w-4" />
+              Preserve lists
+            </label>
+
+            <label for="fileInput" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border cursor-pointer text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-600" viewBox="0 0 20 20" fill="currentColor"><path d="M8 2a1 1 0 00-1 1v10a1 1 0 102 0V6.414l5.293 5.293a1 1 0 001.414-1.414L10.414 5H14a1 1 0 001-1V3a1 1 0 00-1-1H8z"/></svg>
+              Upload
+              <input id="fileInput" type="file" accept=".txt,.docx" class="hidden" />
+            </label>
+
+            <div id="uploadName" class="text-xs text-slate-500"></div>
+          </div>
+
+          <div class="flex gap-3">
+            <button id="summBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow">Summarize</button>
+            <button id="variantsBtn" class="px-4 py-2 rounded-lg bg-white border hover:bg-slate-50">Variants</button>
+            <button id="clearBtn" class="px-4 py-2 rounded-lg bg-white border">Clear</button>
+          </div>
+        </div>
+
+        <div id="status" class="mt-4 text-sm text-slate-500 flex items-center gap-2"></div>
+
+        <div class="mt-6 border-t pt-4">
+          <h3 class="text-sm font-semibold text-slate-700">Preview / Edit</h3>
+          <textarea id="editSummary" class="w-full min-h-[100px] mt-2 p-3 rounded-lg border border-slate-200" placeholder="Pick a generated summary to edit here..."></textarea>
+          <div class="flex gap-3 mt-3">
+            <button id="saveFeedback" class="px-3 py-2 rounded-lg bg-emerald-600 text-white">Save feedback</button>
+            <button id="evaluateBtn" class="px-3 py-2 rounded-lg bg-white border">Evaluate (ROUGE)</button>
+            <div id="evalResult" class="ml-auto text-sm text-slate-600"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="glass rounded-2xl p-6 shadow-md">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center">
+            <div class="w-2 h-2 rounded-full bg-indigo-500 pulse-dot"></div>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-slate-800">Summary</h2>
+            <p class="text-xs text-slate-500">Auto-generated — you can edit and save corrections for model improvement.</p>
+          </div>
+        </div>
+
+        <div id="summary" class="mt-4 min-h-[160px] text-sm text-slate-700 whitespace-pre-wrap"></div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <button id="copyBtn" class="px-3 py-2 rounded-lg bg-white border">Copy</button>
+          <button id="downloadBtn" class="px-3 py-2 rounded-lg bg-indigo-600 text-white">Download</button>
+          <button id="historyBtn" class="col-span-2 px-3 py-2 rounded-lg bg-white border">Load History</button>
+        </div>
+
+        <div id="history" class="mt-4 text-xs text-slate-500 max-h-48 overflow-auto"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // UI bindings
+    const pageBody = document.getElementById('pageBody') || document.body;
+    const textEl = document.getElementById('text');
+    const summBtn = document.getElementById('summBtn');
+    const summaryEl = document.getElementById('summary');
+    const statusEl = document.getElementById('status');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const historyBtn = document.getElementById('historyBtn');
+    const historyEl = document.getElementById('history');
+    const lengthEl = document.getElementById('length');
+    const preserveEl = document.getElementById('preserve');
+    const fileInput = document.getElementById('fileInput');
+    const uploadName = document.getElementById('uploadName');
+    const editSummary = document.getElementById('editSummary');
+    const saveFeedback = document.getElementById('saveFeedback');
+    const evaluateBtn = document.getElementById('evaluateBtn');
+    const evalResult = document.getElementById('evalResult');
+    const variantsBtn = document.getElementById('variantsBtn');
+    const variantsCache = [];
+    const examplesBtn = document.getElementById('examplesBtn');
+    const toggleTheme = document.getElementById('toggleTheme');
+    const homeBtn = document.getElementById('homeBtn');
+
+    // Examples content
+    const EXAMPLES = [
+      "In 2025, AI continues to change how people work. Organizations are adopting automation across many sectors. The result is efficiency gains but also a need for retraining.",
+      "The mitochondrion is an organelle found in eukaryotic cells and is responsible for energy production through cellular respiration. It has an inner and outer membrane...",
+      "Meeting notes: 1) Project proposal due Friday; 2) Testing assignment distributed; 3) Demo scheduled next week."
+    ];
+
+    // Home button clears and scrolls up
+    homeBtn.addEventListener('click', () => {
+      textEl.value = '';
+      summaryEl.innerText = '';
+      editSummary.value = '';
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    // Examples: cycle example texts into textarea
+    let exI = 0;
+    examplesBtn.addEventListener('click', () => {
+      textEl.value = EXAMPLES[exI % EXAMPLES.length];
+      exI += 1;
+      statusEl.innerText = 'Loaded example text.';
+      setTimeout(()=> statusEl.innerText = '', 1400);
+    });
+
+    // Toggle theme
+    let dark = false;
+    toggleTheme.addEventListener('click', () => {
+      dark = !dark;
+      if (dark) pageBody.classList.add('dark-mode'); else pageBody.classList.remove('dark-mode');
+    });
+
+    // File input (client-side .txt) — docx can be handled server-side later
+    fileInput.addEventListener('change', async (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      uploadName.innerText = f.name;
+      if (f.name.endsWith('.txt')) {
+        statusEl.innerText = 'Reading file...';
+        const txt = await f.text(); textEl.value = txt;
+        statusEl.innerText = '';
+      } else {
+        statusEl.innerText = 'Docx upload supported server-side (not in-browser).';
+      }
+    });
+
+    // Summarize
+    summBtn.addEventListener('click', async () => {
+      const text = textEl.value.trim();
+      if (!text || text.length < 20) { statusEl.innerText = 'Please paste at least 20 characters.'; return; }
+      statusEl.innerHTML = '<span class="text-sm">Generating...</span>';
+      summaryEl.innerText = ''; editSummary.value = ''; evalResult.innerText = '';
+
+      try {
+        const body = new URLSearchParams();
+        body.append('text', text);
+        body.append('length', lengthEl.value);
+        body.append('preserve_lists', preserveEl.checked ? 'true' : 'false');
+
+        const res = await fetch('/summarize', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body });
+        const data = await res.json();
+        if (res.ok) {
+          summaryEl.innerText = data.summary;
+          editSummary.value = data.summary;
+          statusEl.innerText = 'Done';
+        } else {
+          summaryEl.innerText = 'Error: ' + (data.error || 'Unknown');
+          statusEl.innerText = 'Failed';
+        }
+      } catch (err) {
+        summaryEl.innerText = 'Network or server error.';
+        statusEl.innerText = '';
+      }
+    });
+
+    // Variants
+    variantsBtn.addEventListener('click', async () => {
+      const text = textEl.value.trim(); if (!text || text.length < 20) { statusEl.innerText = 'Please paste at least 20 characters.'; return; }
+      statusEl.innerText = 'Generating variants...';
+      try {
+        const res = await fetch('/variants', { method: 'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text, length: lengthEl.value})});
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.variants)) {
+          variantsCache.length = 0; variantsCache.push(...data.variants);
+          const list = data.variants.map((v,i)=>`${i+1}. ${v.mode}: ${v.text.replaceAll('\\n',' ').slice(0,120)}...`).join('\\n\\n');
+          const pick = prompt('Variants generated:\\n\\n'+list+'\\n\\nEnter variant number to pick:');
+          const idx = parseInt(pick)-1;
+          if (!isNaN(idx) && data.variants[idx]) {
+            summaryEl.innerText = data.variants[idx].text;
+            editSummary.value = data.variants[idx].text;
+          }
+        } else {
+          alert('No variants produced.');
+        }
+      } catch (e) { alert('Failed to get variants.'); }
+      statusEl.innerText = '';
+    });
+
+    // copy
+    copyBtn.addEventListener('click', async () => {
+      const text = summaryEl.innerText; if (!text) return;
+      await navigator.clipboard.writeText(text);
+      statusEl.innerText = 'Copied to clipboard!'; setTimeout(()=> statusEl.innerText = '', 1500);
+    });
+
+    // download
+    downloadBtn.addEventListener('click', async () => {
+      const summary = summaryEl.innerText; if (!summary) { statusEl.innerText = 'No summary to download.'; return; }
+      const r = await fetch('/download', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({summary}) });
+      const blob = await r.blob(); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'summary.txt'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // history
+    historyBtn.addEventListener('click', async ()=>{
+      const r = await fetch('/history'); const data = await r.json();
+      if (!Array.isArray(data) || data.length===0) { historyEl.innerText = 'No history yet'; return; }
+      historyEl.innerHTML = data.slice(0,12).map(d => {
+        const timeLabel = d.timestamp ? new Date(d.timestamp).toLocaleString() : '';
+        return `
+          <div class="p-2 border-b">
+            <div class="text-xs text-slate-500">${d.length} • ${timeLabel}</div>
+            <div class="mt-1 text-sm text-slate-700">${escapeHtml(d.summary)}</div>
+          </div>
+        `;
+      }).join('');
+    });
+
+    // feedback save
+    saveFeedback.addEventListener('click', async ()=>{
+      const original = textEl.value; const generated = summaryEl.innerText; const corrected = editSummary.value.trim();
+      if (!corrected) return alert('Please enter corrected summary in the edit box.');
+      const r = await fetch('/feedback', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({original, generated, corrected})});
+      const data = await r.json();
+      if (r.ok) { alert('Saved feedback — thanks!\\nScores (generated vs corrected): '+JSON.stringify(data.scores_vs_corrected)); }
+      else { alert('Failed to save feedback: '+(data.error||'unknown')); }
+    });
+
+    // evaluate vs reference
+    evaluateBtn.addEventListener('click', async ()=>{
+      const reference = prompt('Paste the reference (human) summary to compute ROUGE vs current generated summary:');
+      if (!reference) return;
+      const r = await fetch('/evaluate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({reference, summary: summaryEl.innerText})});
+      const data = await r.json();
+      if (r.ok) { evalResult.innerText = `ROUGE-1: ${data.scores.rouge1}%  ROUGE-2: ${data.scores.rouge2}%  ROUGE-L: ${data.scores.rougeL}%`; }
+      else { alert('Evaluation failed: '+(data.error||'unknown')); }
+    });
+
+    function escapeHtml(s){ return (s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // keyboard shortcut
+    textEl.addEventListener('keydown', (e)=>{ if (e.ctrlKey && e.key === 'Enter') summBtn.click(); });
+  </script>
+</body>
+</html>
